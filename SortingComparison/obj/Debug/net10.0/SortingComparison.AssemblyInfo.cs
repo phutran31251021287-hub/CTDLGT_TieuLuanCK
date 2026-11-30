@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SortingComparison")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7774937643145c5b1485b75eb133a57286e63293")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c2fe809d6da032f62ec6a92e5ae7b87369a3959")]
 [assembly: System.Reflection.AssemblyProductAttribute("SortingComparison")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SortingComparison")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
