@@ -13,7 +13,7 @@ namespace SortingComparison
         {
             if (i == j) return;           // đổi chỗ với chính nó thì không tính
             int t = a[i]; a[i] = a[j]; a[j] = t;
-            Moves++;
+            Moves+=2;
         }
         // Phân hoạch kiểu Lomuto, pivot = phần tử cuối a[hi]
         // Trả về vị trí cuối cùng của pivot
