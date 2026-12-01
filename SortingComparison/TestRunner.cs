@@ -5,15 +5,15 @@ using System.Linq;
 
 namespace SortingComparison
 {
-    // Một test case: dữ liệu vào và đáp án mong đợi
+    // Một test case: dữ liệu vào, đáp án mong đợi, và các thuật toán bị bỏ qua
     public class TestCase
     {
         public string Id = "";
         public string Group = "";
         public string Name = "";
         public int[] Input = Array.Empty<int>();
-        public int[]? Expected;            // viết tay; nếu null thì dùng Array.Sort làm đáp án
-        public bool SkipQuickLast;         // true: bỏ qua Quick PA1 (quá chậm hoặc dễ tràn stack)
+        public int[]? Expected;                         // viết tay; null thì dùng Array.Sort
+        public string[] Skip = Array.Empty<string>();   // tên các thuật toán bỏ qua
     }
 
     public static class TestRunner
@@ -21,15 +21,16 @@ namespace SortingComparison
         // Các thuật toán được kiểm thử: (tên, hàm sắp xếp tại chỗ)
         private static readonly List<(string Name, Action<int[]> Run)> Algos = new()
         {
-            ("Merge", a => MergeSortAlgo.Sort(a)),
-            ("QuickPA1", a =>
+            ("Selection", a => SelectionSort.Sort(a)),   
+            ("Insertion", a => InsertionSortAlgo.Sort(a)),   
+            ("Merge",     a => MergeSortAlgo.Sort(a)),
+            ("QuickPA1",  a =>
             {
                 // mảng nhỏ chạy thẳng; mảng lớn chạy trong luồng có stack lớn để khỏi sập
                 if (a.Length <= 2000) QuickSortAlgo.SortLast(a);
                 else QuickSortAlgo.RunWithBigStack(() => QuickSortAlgo.SortLast(a));
             }),
-            ("QuickPA2", a => QuickSortAlgo.SortRandomStack(a)),
-            // Thêm thuật toán của Phú: ("Insertion", a => TênLớp.TênHàm(a)),
+            ("QuickPA2",  a => QuickSortAlgo.SortRandomStack(a)),
         };
 
         private static int[] Sorted(int[] a)
@@ -45,7 +46,7 @@ namespace SortingComparison
             List<TestCase> list = new List<TestCase>();
 
             void Add(string id, string group, string name, int[] input,
-                     int[]? expected = null, bool skipQuickLast = false)
+                     int[]? expected = null, string[]? skip = null)
             {
                 list.Add(new TestCase
                 {
@@ -54,7 +55,7 @@ namespace SortingComparison
                     Name = name,
                     Input = input,
                     Expected = expected,
-                    SkipQuickLast = skipQuickLast
+                    Skip = skip ?? Array.Empty<string>()
                 });
             }
 
@@ -93,11 +94,13 @@ namespace SortingComparison
 
             // ----- Nhóm LỚN -----
             Add("T18", "Lớn", "n=100000, Random",
-                DataGenerator.Generate(DataType.Random, 100000));
+                DataGenerator.Generate(DataType.Random, 100000),
+                null, new[] { "Selection", "Insertion" });
             Add("T19", "Lớn", "n=20000, nhiều trùng",
                 DataGenerator.Generate(DataType.ManyDuplicates, 20000));
             Add("T20", "Lớn", "n=100000, giảm dần",
-                DataGenerator.Generate(DataType.Descending, 100000), null, true);
+                DataGenerator.Generate(DataType.Descending, 100000),
+                null, new[] { "Selection", "Insertion", "QuickPA1" });
             Add("T21", "Lớn", "n=20000, đã sắp xếp",
                 DataGenerator.Generate(DataType.Ascending, 20000));
 
@@ -110,19 +113,20 @@ namespace SortingComparison
             List<TestCase> tests = BuildTests();
             int pass = 0, fail = 0, skip = 0;
 
-            Console.WriteLine("ID".PadRight(5) + "Nhóm".PadRight(9) + "Mô tả".PadRight(34)
-                + "Merge".PadRight(18) + "QuickPA1".PadRight(18) + "QuickPA2");
-            Console.WriteLine(new string('-', 100));
+            string header = "ID".PadRight(5) + "Nhóm".PadRight(8) + "Mô tả".PadRight(28);
+            foreach (var al in Algos) header += al.Name.PadRight(15);
+            Console.WriteLine(header);
+            Console.WriteLine(new string('-', header.Length));
 
             foreach (TestCase tc in tests)
             {
                 int[] expected = tc.Expected ?? Sorted(tc.Input);
-                string line = tc.Id.PadRight(5) + tc.Group.PadRight(9) + tc.Name.PadRight(34);
+                string line = tc.Id.PadRight(5) + tc.Group.PadRight(8) + tc.Name.PadRight(28);
 
                 foreach (var (name, run) in Algos)
                 {
                     string cell;
-                    if (tc.SkipQuickLast && name == "QuickPA1")
+                    if (tc.Skip.Contains(name))
                     {
                         cell = "BỎ QUA";
                         skip++;
@@ -138,22 +142,22 @@ namespace SortingComparison
 
                             bool ok = work.SequenceEqual(expected);
                             string time = tc.Input.Length >= 10000
-                                ? " (" + sw.ElapsedMilliseconds + " ms)" : "";
+                                ? " (" + sw.ElapsedMilliseconds + "ms)" : "";
                             cell = (ok ? "ĐÚNG" : "SAI") + time;
                             if (ok) pass++; else fail++;
                         }
                         catch (Exception e)
                         {
-                            cell = "LỖI: " + e.GetType().Name;
+                            cell = "LỖI:" + e.GetType().Name;
                             fail++;
                         }
                     }
-                    line += cell.PadRight(18);
+                    line += cell.PadRight(15);
                 }
                 Console.WriteLine(line);
             }
 
-            Console.WriteLine(new string('-', 100));
+            Console.WriteLine(new string('-', header.Length));
             Console.WriteLine("Tổng kết: " + pass + " ĐÚNG | " + fail + " SAI/LỖI | " + skip + " BỎ QUA");
         }
 

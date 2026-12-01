@@ -3,3 +3,14 @@ C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.
 C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingComparison.AssemblyInfo.cs
 C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingComparison.csproj.CoreCompileInputs.cache
 C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingComparison.sourcelink.json
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\bin\Debug\net10.0\SortingComparison.exe
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\bin\Debug\net10.0\SortingComparison.deps.json
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\bin\Debug\net10.0\SortingComparison.runtimeconfig.json
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\bin\Debug\net10.0\SortingComparison.dll
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\bin\Debug\net10.0\SortingComparison.pdb
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingComparison.dll
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\refint\SortingComparison.dll
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingComparison.pdb
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingComparison.genruntimeconfig.cache
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\ref\SortingComparison.dll
+C:\Users\admin\source\repos\CTDLGT_TieuLuanCK\SortingComparison\obj\Debug\net10.0\SortingC.9DE43A7D.Up2Date
