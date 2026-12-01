@@ -45,7 +45,7 @@ Console.WriteLine("So sánh= " + MergeSortAlgo.Comparisons + " Ghi= " + MergeSor
 
 //Quick Sort
 // Test 1: ví dụ chạy tay
-int[] qDemo1 = { 6, 5, 3, 1, 8, 7, 2, 4 };
+/*int[] qDemo1 = { 6, 5, 3, 1, 8, 7, 2, 4 };
 QuickSortAlgo.SortLast(qDemo1);
 Console.WriteLine("PA1 demo: " + string.Join(", ", qDemo1)
     + " | so sánh = " + QuickSortAlgo.Comparisons
@@ -98,4 +98,7 @@ QuickSortAlgo.RunWithBigStack(() =>
     qBadCmp = QuickSortAlgo.Comparisons;
 });
 Console.WriteLine("PA1, n = 20000, đã sắp xếp: so sánh = " + qBadCmp
-    + " (lý thuyết n(n-1)/2 = " + (20000L * 19999 / 2) + ")");
+    + " (lý thuyết n(n-1)/2 = " + (20000L * 19999 / 2) + ")");*/
+TestRunner.RunAll();
+Console.WriteLine();
+TestRunner.RunFuzz();

@@ -16,7 +16,7 @@ namespace SortingComparison
             Moves+=2;
         }
         // Phân hoạch kiểu Lomuto, pivot = phần tử cuối a[hi]
-        // Trả về vị trí cuối cùng của pivot
+        // Trả về vị trí cuối cùng của pivot 
         private static int PartitionLast(int[] a, int lo, int hi)
         {
             int pivot = a[hi];
