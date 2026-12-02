@@ -15,7 +15,6 @@ namespace SortingComparison
         public int[]? Expected;                         // viết tay; null thì dùng Array.Sort
         public string[] Skip = Array.Empty<string>();   // tên các thuật toán bỏ qua
     }
-
     public static class TestRunner
     {
         // Các thuật toán được kiểm thử: (tên, hàm sắp xếp tại chỗ)
@@ -32,19 +31,16 @@ namespace SortingComparison
             }),
             ("QuickPA2",  a => QuickSortAlgo.SortRandomStack(a)),
         };
-
         private static int[] Sorted(int[] a)
         {
             int[] c = (int[])a.Clone();
             Array.Sort(c);
             return c;
         }
-
         // Xây dựng toàn bộ danh sách test case
         private static List<TestCase> BuildTests()
         {
             List<TestCase> list = new List<TestCase>();
-
             void Add(string id, string group, string name, int[] input,
                      int[]? expected = null, string[]? skip = null)
             {
@@ -58,7 +54,6 @@ namespace SortingComparison
                     Skip = skip ?? Array.Empty<string>()
                 });
             }
-
             // ----- Nhóm THƯỜNG (đáp án viết tay) -----
             Add("T01", "Thường", "Ví dụ trong bài giảng",
                 new[] { 6, 5, 3, 1, 8, 7, 2, 4 }, new[] { 1, 2, 3, 4, 5, 6, 7, 8 });
@@ -66,7 +61,6 @@ namespace SortingComparison
                 new[] { -3, 0, 5, -1, 2, -8, 0 }, new[] { -8, -3, -1, 0, 0, 2, 5 });
             Add("T03", "Thường", "Nhiều giá trị trùng",
                 new[] { 4, 2, 4, 1, 2, 4, 1 }, new[] { 1, 1, 2, 2, 4, 4, 4 });
-
             // ----- Nhóm BIÊN (đáp án viết tay) -----
             Add("T04", "Biên", "Mảng rỗng", new int[0], new int[0]);
             Add("T05", "Biên", "1 phần tử", new[] { 42 }, new[] { 42 });
@@ -83,7 +77,6 @@ namespace SortingComparison
                 new[] { int.MinValue, -1, 0, 1, int.MaxValue });
             Add("T12", "Biên", "Hai giá trị xen kẽ",
                 new[] { 1, 0, 1, 0, 1, 0 }, new[] { 0, 0, 0, 1, 1, 1 });
-
             // ----- Nhóm VỪA: n = 1000, 5 dạng dữ liệu (đáp án = Array.Sort) -----
             int id = 13;
             foreach (DataType t in Enum.GetValues(typeof(DataType)))
@@ -91,7 +84,6 @@ namespace SortingComparison
                 Add("T" + id, "Vừa", "n=1000, " + t, DataGenerator.Generate(t, 1000));
                 id++;
             }
-
             // ----- Nhóm LỚN -----
             Add("T18", "Lớn", "n=100000, Random",
                 DataGenerator.Generate(DataType.Random, 100000),
@@ -103,26 +95,21 @@ namespace SortingComparison
                 null, new[] { "Selection", "Insertion", "QuickPA1" });
             Add("T21", "Lớn", "n=20000, đã sắp xếp",
                 DataGenerator.Generate(DataType.Ascending, 20000));
-
             return list;
         }
-
         // Chạy toàn bộ test case và in bảng kết quả
         public static void RunAll()
         {
             List<TestCase> tests = BuildTests();
             int pass = 0, fail = 0, skip = 0;
-
             string header = "ID".PadRight(5) + "Nhóm".PadRight(8) + "Mô tả".PadRight(28);
             foreach (var al in Algos) header += al.Name.PadRight(15);
             Console.WriteLine(header);
             Console.WriteLine(new string('-', header.Length));
-
             foreach (TestCase tc in tests)
             {
                 int[] expected = tc.Expected ?? Sorted(tc.Input);
-                string line = tc.Id.PadRight(5) + tc.Group.PadRight(8) + tc.Name.PadRight(28);
-
+                string line = tc.Id.PadRight(5) + tc.Group.PadRight(8) + tc.Name.PadRight(30);
                 foreach (var (name, run) in Algos)
                 {
                     string cell;
@@ -139,7 +126,6 @@ namespace SortingComparison
                             Stopwatch sw = Stopwatch.StartNew();
                             run(work);
                             sw.Stop();
-
                             bool ok = work.SequenceEqual(expected);
                             string time = tc.Input.Length >= 10000
                                 ? " (" + sw.ElapsedMilliseconds + "ms)" : "";
@@ -156,24 +142,21 @@ namespace SortingComparison
                 }
                 Console.WriteLine(line);
             }
-
             Console.WriteLine(new string('-', header.Length));
             Console.WriteLine("Tổng kết: " + pass + " ĐÚNG | " + fail + " SAI/LỖI | " + skip + " BỎ QUA");
         }
-
         // Kiểm thử ngẫu nhiên: nhiều mảng nhỏ, so với Array.Sort
         public static void RunFuzz(int rounds = 500)
         {
             Random rnd = new Random(2026);          // seed cố định để lặp lại được
             int fail = 0;
-
+            Dictionary<string, int> failBy = new Dictionary<string, int>();
             for (int r = 0; r < rounds; r++)
             {
                 int n = rnd.Next(0, 31);
                 int[] input = new int[n];
                 for (int i = 0; i < n; i++) input[i] = rnd.Next(-10, 11);
                 int[] expected = Sorted(input);
-
                 foreach (var (name, run) in Algos)
                 {
                     int[] work = (int[])input.Clone();
@@ -181,13 +164,20 @@ namespace SortingComparison
                     if (!work.SequenceEqual(expected))
                     {
                         fail++;
-                        if (fail <= 3)
-                            Console.WriteLine("  SAI: " + name + " với [" + string.Join(", ", input) + "]");
+                        failBy[name] = (failBy.ContainsKey(name) ? failBy[name] : 0) + 1;
+                        if (failBy[name] <= 3)    // mỗi thuật toán in tối đa 3 ca
+                        {
+                            Console.WriteLine("  SAI: " + name);
+                            Console.WriteLine("    Đầu vào : [" + string.Join(", ", input) + "]");
+                            Console.WriteLine("    Kết quả : [" + string.Join(", ", work) + "]");
+                            Console.WriteLine("    Đáp án  : [" + string.Join(", ", expected) + "]");
+                        }
                     }
                 }
             }
-            Console.WriteLine("Kiểm thử ngẫu nhiên: " + rounds + " mảng x " + Algos.Count
-                + " thuật toán, số lần sai = " + fail);
+            Console.WriteLine("Kiểm thử ngẫu nhiên: " + rounds + " mảng x " + Algos.Count + " thuật toán, số lần sai = " + fail);
+            foreach (var kv in failBy)
+                Console.WriteLine("  " + kv.Key + ": " + kv.Value + " lần sai");
         }
     }
 }
