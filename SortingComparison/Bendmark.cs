@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -9,11 +11,12 @@ namespace SortingComparison
     public static class Benchmark
     {
         // Danh sách thuật toán cần đo. Muốn thêm thuật toán: thêm tên vào đây và thêm 1 "case" trong RunOne.
-        static string[] Names = { "Selection Sort", "Insertion Sort", "Merge Sort",
-                                  "Quick Sort (pivot cuối)", "Quick Sort (ngẫu nhiên + Stack)", "Array.Sort" };
+        public static string[] Names = { "Selection Sort", "Insertion Sort", "Merge Sort",
+                                     "Quick Sort (pivot cuối)", "Quick Sort (ngẫu nhiên + Stack)",
+                                     "Array.Sort", "List.Sort", "LINQ OrderBy" };
 
         // Chạy 1 thuật toán theo tên. cmp, mov = -1 nghĩa là thuật toán đó không đếm.
-        static void RunOne(string name, int[] a, out long cmp, out long mov)
+        public static void RunOne(string name, int[] a, out long cmp, out long mov)
         {
             cmp = -1; mov = -1;
             switch (name)
@@ -38,8 +41,17 @@ namespace SortingComparison
                     QuickSortAlgo.SortRandomStack(a);
                     cmp = QuickSortAlgo.Comparisons; mov = QuickSortAlgo.Moves;
                     break;
-                case "Array.Sort":
+                case "Array.Sort":                        // hàm .NET, không đếm được
                     Array.Sort(a);
+                    break;
+                case "List.Sort":                         // đã tính cả bước chép mảng <-> List
+                    List<int> list = new List<int>(a);
+                    list.Sort();
+                    list.CopyTo(a);
+                    break;
+                case "LINQ OrderBy":                      // OrderBy tạo dãy mới (ổn định), chép lại vào a
+                    int[] sorted = a.OrderBy(x => x).ToArray();
+                    Array.Copy(sorted, a, a.Length);
                     break;
             }
         }
@@ -65,6 +77,13 @@ namespace SortingComparison
 
         static void RunAll(int[] sizes, string csvPath)
         {
+            // Chạy thử mỗi thuật toán một lần để .NET biên dịch (JIT) xong, lần đo đầu không bị chậm giả tạo
+            foreach (string name in Names)
+            {
+                long c, m;
+                RunOne(name, DataGenerator.Generate(DataType.Random, 1000), out c, out m);
+            }
+
             StringBuilder csv = new StringBuilder();
             csv.AppendLine("sep=,");   // để Excel tự tách cột
             csv.AppendLine("algorithm,data_type,n,time_us,comparisons,moves");

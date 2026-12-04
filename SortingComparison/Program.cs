@@ -1,104 +1,76 @@
 ﻿using System;
-using System.Linq;
+using System.Collections.Generic;
 using SortingComparison;
+
+// Chương trình chính: menu để demo trong 3 phút (dữ liệu chuẩn + trường hợp biên).
+// Gợi ý demo: chọn 1 (ví dụ chạy tay) -> 4 (trường hợp biên) -> 2 (thực nghiệm n = 1000).
 Console.OutputEncoding = System.Text.Encoding.UTF8;
-// Data generate
-/*foreach (DataType t in Enum.GetValues(typeof(DataType)))
-{
-    int[] a = DataGenerator.Generate(t, 20);
-    Console.WriteLine(t.ToString().PadRight(15) + ": " + string.Join(", ", a));
-}
-int[] x = DataGenerator.Generate(DataType.Random, 1000, 1);
-int[] y = DataGenerator.Generate(DataType.Random, 1000, 1);
-Console.WriteLine("Cùng seed cho cùng dữ liệu: " + x.SequenceEqual(y));*/
 
-// Merge Sort
-// Test 1: ví dụ chạy tay trong giảng giải
-/*int[] demo = { 6, 5, 3, 1, 8, 7, 2, 4 };
-MergeSortAlgo.Sort(demo);
-Console.WriteLine("Demo: " + string.Join(", ", demo));
-Console.WriteLine();
-// Test 2: kết quả phải giống Array.Sort trên cả 5 dạng dữ liệu
-foreach (DataType t in Enum.GetValues(typeof(DataType)))
-{
-    int[] a = DataGenerator.Generate(t, 1000);
-    int[] expected = (int[])a.Clone();
-    Array.Sort(expected);                         
-    MergeSortAlgo.Sort(a);
-    bool ok = a.SequenceEqual(expected);
-    Console.WriteLine(t.ToString().PadRight(15) + ": " + (ok ? "ĐÚNG" : "SAI")
-        + " So sánh = " + MergeSortAlgo.Comparisons
-        + " Ghi = " + MergeSortAlgo.Moves);
-}
-Console.WriteLine();
-// Test 3: trường hợp biên
-int[] empty = new int[0];
-MergeSortAlgo.Sort(empty);
-Console.WriteLine("Mảng rỗng: không lỗi");
-int[] one = { 42 };
-MergeSortAlgo.Sort(one);
-Console.WriteLine("1 phần tử: " + one[0]);
-int[] allSame = { 5, 5, 5, 5, 5 };
-MergeSortAlgo.Sort(allSame);
-Console.WriteLine("Toàn bằng nhau: " + string.Join(", ", allSame));
-Console.WriteLine("So sánh= " + MergeSortAlgo.Comparisons + " Ghi= " + MergeSortAlgo.Moves);*/
+// 5 thuật toán tự cài (tên phải trùng với Benchmark.Names)
+string[] own = { "Selection Sort", "Insertion Sort", "Merge Sort",
+                 "Quick Sort (pivot cuối)", "Quick Sort (ngẫu nhiên + Stack)" };
 
-//Quick Sort
-// Test 1: ví dụ chạy tay
-/*int[] qDemo1 = { 6, 5, 3, 1, 8, 7, 2, 4 };
-QuickSortAlgo.SortLast(qDemo1);
-Console.WriteLine("PA1 demo: " + string.Join(", ", qDemo1)
-    + " | so sánh = " + QuickSortAlgo.Comparisons
-    + " | đổi chỗ = " + QuickSortAlgo.Moves);
-int[] qDemo2 = { 6, 5, 3, 1, 8, 7, 2, 4 };
-QuickSortAlgo.SortRandomStack(qDemo2);
-Console.WriteLine("PA2 demo: " + string.Join(", ", qDemo2));
-// Test 2: đối chiếu Array.Sort trên 5 dạng dữ liệu (n = 1000)
-foreach (DataType qt in Enum.GetValues(typeof(DataType)))
+while (true)
 {
-    int[] qSrc = DataGenerator.Generate(qt, 1000);
-    int[] qExp = (int[])qSrc.Clone();
-    Array.Sort(qExp);
-    int[] qA1 = (int[])qSrc.Clone();
-    QuickSortAlgo.SortLast(qA1);
-    bool qOk1 = qA1.SequenceEqual(qExp);
-    long qC1 = QuickSortAlgo.Comparisons;
-    int[] qA2 = (int[])qSrc.Clone();
-    QuickSortAlgo.SortRandomStack(qA2);
-    bool qOk2 = qA2.SequenceEqual(qExp);
-    long qC2 = QuickSortAlgo.Comparisons;
-    Console.WriteLine(qt.ToString().PadRight(15)
-        + ": PA1 " + (qOk1 ? "ĐÚNG" : "SAI") + " so sánh=" + qC1
-        + " | PA2 " + (qOk2 ? "ĐÚNG" : "SAI") + " so sánh=" + qC2);
+    Console.WriteLine();
+    Console.WriteLine("===== SO SÁNH CÁC THUẬT TOÁN SẮP XẾP =====");
+    Console.WriteLine("1. Ví dụ chạy tay: mảng nhỏ, xem kết quả và số thao tác");
+    Console.WriteLine("2. Thực nghiệm với n tự chọn (5 dạng dữ liệu) và xuất CSV");
+    Console.WriteLine("3. Thực nghiệm đầy đủ n = 1.000 / 10.000 / 100.000 và xuất CSV");
+    Console.WriteLine("4. Trường hợp biên (rỗng, 1 phần tử, toàn bằng nhau, có số âm)");
+    Console.WriteLine("5. Chạy bộ test case");
+    Console.WriteLine("6. Tính ổn định: Array.Sort, List.Sort, OrderBy");
+    Console.WriteLine("0. Thoát");
+    Console.Write("Chọn: ");
+    string? choice = Console.ReadLine();
+    if (choice == null || choice.Trim() == "0") break;     // null: hết dữ liệu nhập
+
+    Console.WriteLine();
+    switch (choice.Trim())
+    {
+        case "1":
+            ShowSmall("Ví dụ bài giảng", new int[] { 6, 5, 3, 1, 8, 7, 2, 4 });
+            break;
+        case "2":
+            Console.Write("Nhập n (Enter = 1000): ");
+            string? s = Console.ReadLine();
+            int n;
+            if (!int.TryParse(s, out n) || n < 1) n = 1000;
+            Benchmark.Run(new int[] { n }, "ketqua_n" + n + ".csv");
+            break;
+        case "3":
+            Benchmark.Run(new int[] { 1000, 10000, 100000 }, "ketqua.csv");
+            break;
+        case "4":
+            ShowSmall("Mảng rỗng", new int[0]);
+            ShowSmall("Một phần tử", new int[] { 42 });
+            ShowSmall("Toàn bằng nhau", new int[] { 5, 5, 5, 5, 5 });
+            ShowSmall("Có số âm và số 0", new int[] { 3, -1, 0, -7, 3, 2 });
+            break;
+        case "5":
+            TestRunner.RunAll();
+            Console.WriteLine();
+            TestRunner.RunFuzz();
+            break;
+        case "6":
+            StabilityDemo.Run();
+            break;
+        default:
+            Console.WriteLine("Lựa chọn không hợp lệ.");
+            break;
+    }
 }
-// Test 3: trường hợp biên
-int[] qEmpty = new int[0];
-QuickSortAlgo.SortLast(qEmpty);
-QuickSortAlgo.SortRandomStack(qEmpty);
-Console.WriteLine("Mảng rỗng: không lỗi");
-int[] qOne = { 42 };
-QuickSortAlgo.SortLast(qOne);
-QuickSortAlgo.SortRandomStack(qOne);
-Console.WriteLine("1 phần tử: " + qOne[0]);
-int[] qSame = { 5, 5, 5, 5, 5 };
-QuickSortAlgo.SortLast(qSame);
-Console.WriteLine("Toàn bằng nhau PA1: " + string.Join(", ", qSame));
-// Test 4: PA2 với n lớn, dữ liệu giảm dần
-int[] qBig = DataGenerator.Generate(DataType.Descending, 100000);
-QuickSortAlgo.SortRandomStack(qBig);
-bool qOkBig = qBig.SequenceEqual(DataGenerator.Generate(DataType.Ascending, 100000));
-Console.WriteLine("PA2, n = 100000, giảm dần: " + (qOkBig ? "ĐÚNG" : "SAI")
-    + " | so sánh = " + QuickSortAlgo.Comparisons);
-// Test 5: PA1 trên dữ liệu xấu, chạy trong luồng có stack lớn
-int[] qBad = DataGenerator.Generate(DataType.Ascending, 20000);
-long qBadCmp = 0;
-QuickSortAlgo.RunWithBigStack(() =>
+
+// Chạy mọi thuật toán tự cài trên một mảng nhỏ và in kết quả
+void ShowSmall(string title, int[] data)
 {
-    QuickSortAlgo.SortLast(qBad);
-    qBadCmp = QuickSortAlgo.Comparisons;
-});
-Console.WriteLine("PA1, n = 20000, đã sắp xếp: so sánh = " + qBadCmp
-    + " (lý thuyết n(n-1)/2 = " + (20000L * 19999 / 2) + ")");*/
-TestRunner.RunAll();
-Console.WriteLine();
-TestRunner.RunFuzz();
+    Console.WriteLine("--- " + title + ": [" + string.Join(", ", data) + "]");
+    foreach (string name in own)
+    {
+        int[] a = (int[])data.Clone();
+        long cmp, mov;
+        Benchmark.RunOne(name, a, out cmp, out mov);
+        Console.WriteLine("  " + name.PadRight(32) + "[" + string.Join(", ", a) + "]"
+            + "  so sánh = " + cmp + ", ghi mảng = " + mov);
+    }
+}
