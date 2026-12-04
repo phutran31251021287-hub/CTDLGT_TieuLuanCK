@@ -53,7 +53,7 @@ while (true)
             TestRunner.RunFuzz();
             break;
         case "6":
-            StabilityDemo.Run();
+            StabilityTest.RunAll();
             break;
         default:
             Console.WriteLine("Lựa chọn không hợp lệ.");
