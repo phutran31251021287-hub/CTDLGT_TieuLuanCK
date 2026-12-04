@@ -99,6 +99,7 @@ QuickSortAlgo.RunWithBigStack(() =>
 });
 Console.WriteLine("PA1, n = 20000, đã sắp xếp: so sánh = " + qBadCmp
     + " (lý thuyết n(n-1)/2 = " + (20000L * 19999 / 2) + ")");*/
-TestRunner.RunAll();
-Console.WriteLine();
-TestRunner.RunFuzz();
+//TestRunner.RunAll();
+//Console.WriteLine();
+//TestRunner.RunFuzz();
+StabilityTest.RunAll();

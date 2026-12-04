@@ -3,16 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|c:\\users\\admin\\source\\repos\\ctdlgt_tieuluanck\\sortingcomparison\\stabilitytest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|solutionrelative:stabilitytest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|c:\\users\\admin\\source\\repos\\ctdlgt_tieuluanck\\sortingcomparison\\testrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|solutionrelative:testrunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|c:\\users\\admin\\source\\repos\\ctdlgt_tieuluanck\\sortingcomparison\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|c:\\users\\admin\\source\\repos\\ctdlgt_tieuluanck\\sortingcomparison\\quicksort.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|solutionrelative:quicksort.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|c:\\users\\admin\\source\\repos\\ctdlgt_tieuluanck\\sortingcomparison\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|c:\\users\\admin\\source\\repos\\ctdlgt_tieuluanck\\sortingcomparison\\selectionsort.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0BE1A5A0-6B7B-E9F1-2178-A6820EF1B111}|SortingComparison.csproj|solutionrelative:selectionsort.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -27,27 +35,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "TestRunner.cs",
-              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\TestRunner.cs",
-              "RelativeDocumentMoniker": "TestRunner.cs",
-              "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\TestRunner.cs*",
-              "RelativeToolTip": "TestRunner.cs*",
-              "ViewState": "AgIAAJsAAAAAWP1R+RMKwK0AAAAZAAAAAAAAAA==",
+              "Title": "StabilityTest.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\StabilityTest.cs",
+              "RelativeDocumentMoniker": "StabilityTest.cs",
+              "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\StabilityTest.cs",
+              "RelativeToolTip": "StabilityTest.cs",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAkwK8AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T10:16:17.937Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "QuickSort.cs",
-              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\QuickSort.cs",
-              "RelativeDocumentMoniker": "QuickSort.cs",
-              "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\QuickSort.cs",
-              "RelativeToolTip": "QuickSort.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAowDMAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T06:29:34.744Z",
+              "WhenOpened": "2026-12-03T09:15:19.87Z",
               "EditorCaption": ""
             },
             {
@@ -58,9 +53,48 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAAABkAAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAGgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T06:29:12.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TestRunner.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\TestRunner.cs",
+              "RelativeDocumentMoniker": "TestRunner.cs",
+              "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\TestRunner.cs",
+              "RelativeToolTip": "TestRunner.cs",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAiwHEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T10:16:17.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "QuickSort.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\QuickSort.cs",
+              "RelativeDocumentMoniker": "QuickSort.cs",
+              "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\QuickSort.cs",
+              "RelativeToolTip": "QuickSort.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAkwDMAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T06:29:34.744Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SelectionSort.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\SelectionSort.cs",
+              "RelativeDocumentMoniker": "SelectionSort.cs",
+              "ToolTip": "C:\\Users\\admin\\source\\repos\\CTDLGT_TieuLuanCK\\SortingComparison\\SelectionSort.cs",
+              "RelativeToolTip": "SelectionSort.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T06:41:21.707Z",
               "EditorCaption": ""
             }
           ]

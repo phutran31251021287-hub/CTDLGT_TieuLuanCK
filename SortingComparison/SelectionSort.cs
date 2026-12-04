@@ -30,7 +30,7 @@ namespace SortingComparison
                 {
                     int tmp = a[i];
                     a[i] = a[min];
-                    a[min] = tmp;
+                    a[min] = tmp;//
                     Moves += 2;                      // đổi chỗ = ghi 2 giá trị vào mảng
                 }
             }
