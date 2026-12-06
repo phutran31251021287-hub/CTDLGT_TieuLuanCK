@@ -6,7 +6,7 @@ namespace SortingComparison
 {
     // Kiểm tra tính ổn định của các hàm sắp xếp có sẵn trong .NET bằng bản ghi (Tên, Điểm).
     // Ổn định = hai bản ghi cùng điểm vẫn giữ thứ tự ban đầu.
-    public class Student
+    /*public class Student
     {
         public string Name = "";
         public int Score;
@@ -62,5 +62,5 @@ namespace SortingComparison
             int b3 = CountBroken(a3);
             Console.WriteLine("  OrderBy    : " + b3 + (b3 == 0 ? "  -> ổn định" : "  -> KHÔNG ổn định"));
         }
-    }
+    }*/
 }
