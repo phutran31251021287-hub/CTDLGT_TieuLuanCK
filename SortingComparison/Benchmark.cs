@@ -77,6 +77,11 @@ namespace SortingComparison
 
         static void RunAll(int[] sizes, string csvPath)
         {
+#if DEBUG
+            Console.WriteLine("CẢNH BÁO: đang chạy chế độ Debug nên thời gian bị chậm hơn thực tế.");
+            Console.WriteLine("Khi lấy số liệu cho báo cáo hãy chạy:  dotnet run -c Release");
+            Console.WriteLine();
+#endif
             // Chạy thử mỗi thuật toán một lần để .NET biên dịch (JIT) xong, lần đo đầu không bị chậm giả tạo
             foreach (string name in Names)
             {
@@ -107,7 +112,7 @@ namespace SortingComparison
                             continue;
                         }
 
-                        int times = n <= 10000 ? 5 : 1;         // n nhỏ thì chạy 5 lần lấy trung bình
+                        int times = n <= 10000 ? 5 : 3;         // chạy nhiều lần rồi lấy trung bình (n lớn chạy 3 lần cho đỡ lâu)
                         long totalTicks = 0;
                         long cmp = -1, mov = -1;
 
