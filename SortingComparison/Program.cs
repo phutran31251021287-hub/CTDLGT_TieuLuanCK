@@ -20,6 +20,7 @@ while (true)
     Console.WriteLine("4. Trường hợp biên (rỗng, 1 phần tử, toàn bằng nhau, có số âm)");
     Console.WriteLine("5. Chạy bộ test case");
     Console.WriteLine("6. Tính ổn định: Array.Sort, List.Sort, OrderBy");
+    Console.WriteLine("7. Bảng, biểu đồ kết quả");
     Console.WriteLine("0. Thoát");
     Console.Write("Chọn: ");
     string? choice = Console.ReadLine();
@@ -54,6 +55,9 @@ while (true)
             break;
         case "6":
             StabilityTest.RunAll();
+            break;
+        case "7":
+            ReportExporter.Run("ketqua.csv");
             break;
         default:
             Console.WriteLine("Lựa chọn không hợp lệ.");
