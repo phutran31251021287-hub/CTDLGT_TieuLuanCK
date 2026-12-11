@@ -34,7 +34,7 @@
 | 3 | Thực nghiệm đầy đủ n = 1.000 / 10.000 / 100.000 và xuất CSV |
 | 4 | Trường hợp biên (rỗng, 1 phần tử, toàn bằng nhau, có số âm) |
 | 5 | Chạy bộ test case |
-| 6 | Tính ổn định: Array.Sort, List.Sort, OrderBy |
+| 6 | Tính ổn định của 5 thuật toán tự cài (bản ghi Tên, Điểm) |
 | 7 | Bảng, biểu đồ kết quả (đọc `ketqua.csv`, tạo `bao_cao\ket_qua.html`) |
 | 0 | Thoát |
 
