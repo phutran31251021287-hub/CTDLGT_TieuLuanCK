@@ -19,7 +19,7 @@ while (true)
     Console.WriteLine("3. Thực nghiệm đầy đủ n = 1.000 / 10.000 / 100.000 và xuất CSV");
     Console.WriteLine("4. Trường hợp biên (rỗng, 1 phần tử, toàn bằng nhau, có số âm)");
     Console.WriteLine("5. Chạy bộ test case");
-    Console.WriteLine("6. Tính ổn định: Array.Sort, List.Sort, OrderBy");
+    Console.WriteLine("6. Tính ổn định của 5 thuật toán tự cài (bản ghi Tên, Điểm)");
     Console.WriteLine("7. Bảng, biểu đồ kết quả");
     Console.WriteLine("0. Thoát");
     Console.Write("Chọn: ");
