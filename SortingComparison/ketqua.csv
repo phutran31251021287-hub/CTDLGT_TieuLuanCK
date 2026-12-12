@@ -1,112 +1,112 @@
 ﻿sep=,
 algorithm,data_type,n,time_us,comparisons,moves
-Selection Sort,Random,1000,1691,499500,1982
-Insertion Sort,Random,1000,893,248894,248898
-Merge Sort,Random,1000,160,8703,19952
-Quick Sort (pivot cuối),Random,1000,144,11233,10490
-Quick Sort (ngẫu nhiên + Stack),Random,1000,156,11248,12970
-Array.Sort,Random,1000,160,,
-List.Sort,Random,1000,163,,
-LINQ OrderBy,Random,1000,170,,
-Selection Sort,Ascending,1000,1331,499500,0
-Insertion Sort,Ascending,1000,5,999,999
-Merge Sort,Ascending,1000,102,5044,19952
-Quick Sort (pivot cuối),Ascending,1000,2680,499500,0
-Quick Sort (ngẫu nhiên + Stack),Ascending,1000,111,10667,2028
-Array.Sort,Ascending,1000,63,,
-List.Sort,Ascending,1000,61,,
-LINQ OrderBy,Ascending,1000,113,,
-Selection Sort,Descending,1000,1653,499500,1000
-Insertion Sort,Descending,1000,2068,499500,500499
-Merge Sort,Descending,1000,102,4932,19952
-Quick Sort (pivot cuối),Descending,1000,1950,499500,1000
-Quick Sort (ngẫu nhiên + Stack),Descending,1000,141,11851,10016
-Array.Sort,Descending,1000,92,,
-List.Sort,Descending,1000,72,,
-LINQ OrderBy,Descending,1000,131,,
-Selection Sort,NearlySorted,1000,1273,499500,20
-Insertion Sort,NearlySorted,1000,31,7499,7499
-Merge Sort,NearlySorted,1000,116,6627,19952
-Quick Sort (pivot cuối),NearlySorted,1000,1144,207550,1768
-Quick Sort (ngẫu nhiên + Stack),NearlySorted,1000,129,12202,5184
-Array.Sort,NearlySorted,1000,41,,
-List.Sort,NearlySorted,1000,46,,
-LINQ OrderBy,NearlySorted,1000,90,,
-Selection Sort,ManyDuplicates,1000,1291,499500,1836
-Insertion Sort,ManyDuplicates,1000,823,223298,223298
-Merge Sort,ManyDuplicates,1000,156,8531,19952
-Quick Sort (pivot cuối),ManyDuplicates,1000,198,55173,7622
-Quick Sort (ngẫu nhiên + Stack),ManyDuplicates,1000,252,54778,8506
-Array.Sort,ManyDuplicates,1000,80,,
-List.Sort,ManyDuplicates,1000,68,,
-LINQ OrderBy,ManyDuplicates,1000,173,,
-Selection Sort,Random,10000,132055,49995000,19988
-Insertion Sort,Random,10000,85269,24873315,24873321
-Merge Sort,Random,10000,1850,120459,267232
-Quick Sort (pivot cuối),Random,10000,1699,156567,159158
-Quick Sort (ngẫu nhiên + Stack),Random,10000,1752,157073,152226
-Array.Sort,Random,10000,500,,
-List.Sort,Random,10000,621,,
-LINQ OrderBy,Random,10000,1644,,
-Selection Sort,Ascending,10000,127686,49995000,0
-Insertion Sort,Ascending,10000,89,9999,9999
-Merge Sort,Ascending,10000,1052,69008,267232
-Quick Sort (pivot cuối),Ascending,10000,268678,49995000,0
-Quick Sort (ngẫu nhiên + Stack),Ascending,10000,1029,158005,19948
-Array.Sort,Ascending,10000,81,,
-List.Sort,Ascending,10000,85,,
-LINQ OrderBy,Ascending,10000,731,,
-Selection Sort,Descending,10000,133111,49995000,10000
-Insertion Sort,Descending,10000,172388,49995000,50004999
-Merge Sort,Descending,10000,1096,64608,267232
-Quick Sort (pivot cuối),Descending,10000,193940,49995000,10000
-Quick Sort (ngẫu nhiên + Stack),Descending,10000,1333,158201,127080
-Array.Sort,Descending,10000,132,,
-List.Sort,Descending,10000,153,,
-LINQ OrderBy,Descending,10000,913,,
-Selection Sort,NearlySorted,10000,129059,49995000,200
-Insertion Sort,NearlySorted,10000,2384,645645,645645
-Merge Sort,NearlySorted,10000,1118,99258,267232
-Quick Sort (pivot cuối),NearlySorted,10000,8163,1752693,53316
-Quick Sort (ngẫu nhiên + Stack),NearlySorted,10000,1171,155699,83148
-Array.Sort,NearlySorted,10000,89,,
-List.Sort,NearlySorted,10000,99,,
-LINQ OrderBy,NearlySorted,10000,580,,
-Selection Sort,ManyDuplicates,10000,129898,49995000,17970
-Insertion Sort,ManyDuplicates,10000,77143,22369748,22369748
-Merge Sort,ManyDuplicates,10000,1485,116847,267232
-Quick Sort (pivot cuối),ManyDuplicates,10000,13052,5032028,57848
-Quick Sort (ngẫu nhiên + Stack),ManyDuplicates,10000,12624,5035925,65768
-Array.Sort,ManyDuplicates,10000,252,,
-List.Sort,ManyDuplicates,10000,248,,
-LINQ OrderBy,ManyDuplicates,10000,1173,,
-Merge Sort,Random,100000,22409,1536253,3337856
-Quick Sort (pivot cuối),Random,100000,20560,1922602,1861536
-Quick Sort (ngẫu nhiên + Stack),Random,100000,22057,1894624,1957272
-Array.Sort,Random,100000,6090,,
-List.Sort,Random,100000,5962,,
-LINQ OrderBy,Random,100000,13528,,
-Insertion Sort,Ascending,100000,484,99999,99999
-Merge Sort,Ascending,100000,13389,853904,3337856
-Quick Sort (ngẫu nhiên + Stack),Ascending,100000,11341,1990058,199668
-Array.Sort,Ascending,100000,770,,
-List.Sort,Ascending,100000,987,,
-LINQ OrderBy,Ascending,100000,5814,,
-Merge Sort,Descending,100000,12975,815024,3337856
-Quick Sort (ngẫu nhiên + Stack),Descending,100000,15372,2033839,1706288
-Array.Sort,Descending,100000,1583,,
-List.Sort,Descending,100000,1808,,
-LINQ OrderBy,Descending,100000,8285,,
-Insertion Sort,NearlySorted,100000,233933,66821735,66821735
-Merge Sort,NearlySorted,100000,13816,1341934,3337856
-Quick Sort (pivot cuối),NearlySorted,100000,140814,30296471,734080
-Quick Sort (ngẫu nhiên + Stack),NearlySorted,100000,27303,2158456,1596064
-Array.Sort,NearlySorted,100000,973,,
-List.Sort,NearlySorted,100000,1158,,
-LINQ OrderBy,NearlySorted,100000,6905,,
-Merge Sort,ManyDuplicates,100000,16892,1484063,3337856
-Quick Sort (pivot cuối),ManyDuplicates,100000,1193627,500397971,439706
-Quick Sort (ngẫu nhiên + Stack),ManyDuplicates,100000,1208512,500337666,739278
-Array.Sort,ManyDuplicates,100000,3166,,
-List.Sort,ManyDuplicates,100000,2712,,
-LINQ OrderBy,ManyDuplicates,100000,11621,,
+Selection Sort,Random,1000,1090,499500,1982
+Insertion Sort,Random,1000,587,248894,248898
+Merge Sort,Random,1000,106,8703,19952
+Quick Sort (pivot cuối),Random,1000,78,11233,10490
+Quick Sort (ngẫu nhiên + Stack),Random,1000,89,11248,12970
+Array.Sort,Random,1000,18,,
+List.Sort,Random,1000,27,,
+LINQ OrderBy,Random,1000,108,,
+Selection Sort,Ascending,1000,745,499500,0
+Insertion Sort,Ascending,1000,3,999,999
+Merge Sort,Ascending,1000,52,5044,19952
+Quick Sort (pivot cuối),Ascending,1000,1389,499500,0
+Quick Sort (ngẫu nhiên + Stack),Ascending,1000,51,10667,2028
+Array.Sort,Ascending,1000,3,,
+List.Sort,Ascending,1000,6,,
+LINQ OrderBy,Ascending,1000,161,,
+Selection Sort,Descending,1000,795,499500,1000
+Insertion Sort,Descending,1000,1112,499500,500499
+Merge Sort,Descending,1000,51,4932,19952
+Quick Sort (pivot cuối),Descending,1000,1107,499500,1000
+Quick Sort (ngẫu nhiên + Stack),Descending,1000,68,11851,10016
+Array.Sort,Descending,1000,6,,
+List.Sort,Descending,1000,8,,
+LINQ OrderBy,Descending,1000,91,,
+Selection Sort,NearlySorted,1000,743,499500,20
+Insertion Sort,NearlySorted,1000,18,7499,7499
+Merge Sort,NearlySorted,1000,58,6627,19952
+Quick Sort (pivot cuối),NearlySorted,1000,549,207550,1768
+Quick Sort (ngẫu nhiên + Stack),NearlySorted,1000,54,12202,5184
+Array.Sort,NearlySorted,1000,3,,
+List.Sort,NearlySorted,1000,6,,
+LINQ OrderBy,NearlySorted,1000,57,,
+Selection Sort,ManyDuplicates,1000,848,499500,1836
+Insertion Sort,ManyDuplicates,1000,654,223298,223298
+Merge Sort,ManyDuplicates,1000,84,8531,19952
+Quick Sort (pivot cuối),ManyDuplicates,1000,120,55173,7622
+Quick Sort (ngẫu nhiên + Stack),ManyDuplicates,1000,119,54778,8506
+Array.Sort,ManyDuplicates,1000,10,,
+List.Sort,ManyDuplicates,1000,12,,
+LINQ OrderBy,ManyDuplicates,1000,106,,
+Selection Sort,Random,10000,92239,49995000,19988
+Insertion Sort,Random,10000,61432,24873315,24873321
+Merge Sort,Random,10000,1434,120459,267232
+Quick Sort (pivot cuối),Random,10000,942,156567,159158
+Quick Sort (ngẫu nhiên + Stack),Random,10000,1041,157073,152226
+Array.Sort,Random,10000,393,,
+List.Sort,Random,10000,418,,
+LINQ OrderBy,Random,10000,1693,,
+Selection Sort,Ascending,10000,87686,49995000,0
+Insertion Sort,Ascending,10000,27,9999,9999
+Merge Sort,Ascending,10000,608,69008,267232
+Quick Sort (pivot cuối),Ascending,10000,166594,49995000,0
+Quick Sort (ngẫu nhiên + Stack),Ascending,10000,595,158005,19948
+Array.Sort,Ascending,10000,55,,
+List.Sort,Ascending,10000,52,,
+LINQ OrderBy,Ascending,10000,241,,
+Selection Sort,Descending,10000,90580,49995000,10000
+Insertion Sort,Descending,10000,119564,49995000,50004999
+Merge Sort,Descending,10000,635,64608,267232
+Quick Sort (pivot cuối),Descending,10000,130674,49995000,10000
+Quick Sort (ngẫu nhiên + Stack),Descending,10000,834,158201,127080
+Array.Sort,Descending,10000,70,,
+List.Sort,Descending,10000,80,,
+LINQ OrderBy,Descending,10000,346,,
+Selection Sort,NearlySorted,10000,87000,49995000,200
+Insertion Sort,NearlySorted,10000,2035,645645,645645
+Merge Sort,NearlySorted,10000,662,99258,267232
+Quick Sort (pivot cuối),NearlySorted,10000,6220,1752693,53316
+Quick Sort (ngẫu nhiên + Stack),NearlySorted,10000,690,155699,83148
+Array.Sort,NearlySorted,10000,47,,
+List.Sort,NearlySorted,10000,51,,
+LINQ OrderBy,NearlySorted,10000,183,,
+Selection Sort,ManyDuplicates,10000,90638,49995000,17970
+Insertion Sort,ManyDuplicates,10000,61131,22369748,22369748
+Merge Sort,ManyDuplicates,10000,894,116847,267232
+Quick Sort (pivot cuối),ManyDuplicates,10000,10792,5032028,57848
+Quick Sort (ngẫu nhiên + Stack),ManyDuplicates,10000,9157,5035925,65768
+Array.Sort,ManyDuplicates,10000,158,,
+List.Sort,ManyDuplicates,10000,149,,
+LINQ OrderBy,ManyDuplicates,10000,741,,
+Merge Sort,Random,100000,17473,1536253,3337856
+Quick Sort (pivot cuối),Random,100000,16735,1922602,1861536
+Quick Sort (ngẫu nhiên + Stack),Random,100000,18361,1894624,1957272
+Array.Sort,Random,100000,4949,,
+List.Sort,Random,100000,4635,,
+LINQ OrderBy,Random,100000,9167,,
+Insertion Sort,Ascending,100000,316,99999,99999
+Merge Sort,Ascending,100000,11758,853904,3337856
+Quick Sort (ngẫu nhiên + Stack),Ascending,100000,10698,1990058,199668
+Array.Sort,Ascending,100000,800,,
+List.Sort,Ascending,100000,691,,
+LINQ OrderBy,Ascending,100000,2607,,
+Merge Sort,Descending,100000,9318,815024,3337856
+Quick Sort (ngẫu nhiên + Stack),Descending,100000,12679,2033839,1706288
+Array.Sort,Descending,100000,1331,,
+List.Sort,Descending,100000,1238,,
+LINQ OrderBy,Descending,100000,4977,,
+Insertion Sort,NearlySorted,100000,189149,66821735,66821735
+Merge Sort,NearlySorted,100000,8676,1341934,3337856
+Quick Sort (pivot cuối),NearlySorted,100000,91690,30296471,734080
+Quick Sort (ngẫu nhiên + Stack),NearlySorted,100000,10232,2158456,1596064
+Array.Sort,NearlySorted,100000,654,,
+List.Sort,NearlySorted,100000,1002,,
+LINQ OrderBy,NearlySorted,100000,3285,,
+Merge Sort,ManyDuplicates,100000,14784,1484063,3337856
+Quick Sort (pivot cuối),ManyDuplicates,100000,958664,500397971,439706
+Quick Sort (ngẫu nhiên + Stack),ManyDuplicates,100000,975850,500337666,739278
+Array.Sort,ManyDuplicates,100000,1707,,
+List.Sort,ManyDuplicates,100000,1726,,
+LINQ OrderBy,ManyDuplicates,100000,10126,,
